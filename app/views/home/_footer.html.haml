@@ -1,0 +1,22 @@
+- fo = site[:footer]
+- footer_class = "border-t border-slate-200/60 bg-[var(--site-charcoal)] text-slate-300"
+%footer{class: footer_class}
+  - wrap = "mx-auto max-w-6xl px-4 py-14 sm:px-6 lg:px-8"
+  %div{class: wrap}
+    - row_class = "flex flex-col gap-10 md:flex-row md:items-start md:justify-between"
+    %div{class: row_class}
+      %div
+        %p.text-lg.font-bold.text-white
+          = site[:branding][:business_name]
+        %p.mt-2.max-w-sm.text-sm.leading-relaxed.text-slate-400
+          = site[:branding][:tagline]
+      %nav.flex.flex-wrap.gap-x-8.gap-y-2.text-sm.font-medium
+        - fo[:nav_links].each do |link|
+          %a.text-slate-300.transition.hover:text-white{href: link[:anchor]}= link[:label]
+      %div.flex.items-center.gap-4
+        - fo[:social].each do |s|
+          %a.rounded-full.border.border-slate-600.p-2.text-slate-400.transition.hover:border-slate-400.hover:text-white{href: s[:url], target: "_blank", rel: "noopener noreferrer", "aria-label": s[:label]}
+            = social_icon_svg(s[:network])
+    - copy_class = "mt-12 border-t border-slate-700/80 pt-8 text-center text-xs text-slate-500"
+    %p{class: copy_class}
+      © #{Time.current.year} #{fo[:copyright_holder]} · All rights reserved.

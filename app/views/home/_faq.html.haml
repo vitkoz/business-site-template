@@ -1,0 +1,21 @@
+- fq = site[:faq]
+- section_class = "scroll-mt-24 border-b border-slate-200/60 bg-white py-20 sm:py-24"
+%section#faq{class: section_class}
+  - wrap = "mx-auto max-w-3xl px-4 sm:px-6 lg:px-8"
+  %div{class: wrap}
+    .text-center.section-reveal
+      %h2{class: "text-3xl font-extrabold tracking-tight text-[var(--site-charcoal)] sm:text-4xl"}
+        = fq[:section_title]
+      %p.mt-4.text-lg.text-slate-600
+        = fq[:section_subtitle]
+    .mt-12.space-y-3
+      - fq[:items].each do |item|
+        - faq_card = "overflow-hidden rounded-2xl border border-slate-200/80 bg-[var(--site-muted)] shadow-sm"
+        %div{class: faq_card, data: {controller: "faq"}}
+          %button{type: "button", class: "flex w-full items-center justify-between gap-4 px-5 py-4 text-left text-base font-semibold text-[var(--site-charcoal)] transition hover:bg-white/50", data: {action: "click->faq#toggle"}, "aria-expanded": "false"}
+            %span= item[:question]
+            %svg.size-5.shrink-0.text-slate-500.transition.duration-200{data: {faq_target: "chevron"}, xmlns: "http://www.w3.org/2000/svg", fill: "none", viewBox: "0 0 24 24", stroke_width: "1.5", stroke: "currentColor"}
+              %path{"stroke-linecap": "round", "stroke-linejoin": "round", d: "m19.5 8.25-7.5 7.5-7.5-7.5"}
+          - faq_panel = "hidden border-t border-slate-200/60 bg-white/75 px-5 py-4 text-slate-600 leading-relaxed"
+          %div{class: faq_panel, data: {faq_target: "panel"}}
+            = item[:answer]

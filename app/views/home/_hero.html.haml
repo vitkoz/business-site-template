@@ -1,0 +1,35 @@
+- h = site[:hero]
+- section_class = "relative overflow-hidden scroll-mt-24 border-b border-slate-200/60 bg-[var(--site-muted)] py-20 sm:py-28 lg:py-32"
+%section{class: section_class}
+  - if h[:use_gradient_background]
+    .pointer-events-none.absolute.inset-0{class: "bg-gradient-to-br from-white via-slate-50/90 to-teal-50/40"}
+    .hero-blob.pointer-events-none.absolute.-right-32.-top-24.h-96.w-96.rounded-full.opacity-15.blur-3xl{class: "bg-[var(--site-accent)]"}
+    .hero-blob-delay.pointer-events-none.absolute.-bottom-32.-left-24.h-80.w-80.rounded-full.bg-teal-300.opacity-20.blur-3xl
+  - grid_class = "relative mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:items-center lg:gap-16 lg:px-8"
+  %div{class: grid_class}
+    .max-w-xl.section-reveal
+      %p{class: "mb-4 text-sm font-semibold uppercase tracking-wide text-[var(--site-accent)]"}
+        = site[:branding][:tagline]
+      - h1_class = "text-4xl font-extrabold leading-tight tracking-tight text-[var(--site-charcoal)] sm:text-5xl sm:leading-tight lg:text-6xl"
+      %h1{class: h1_class}
+        = h[:headline]
+      %p{class: "mt-6 text-lg leading-relaxed text-slate-600 sm:text-xl"}
+        = h[:subheadline]
+      - cta_row = "mt-10 flex flex-col gap-4 sm:flex-row sm:items-center"
+      %div{class: cta_row}
+        - primary_btn = "inline-flex items-center justify-center rounded-full bg-[var(--site-accent)] px-8 py-4 text-base font-semibold text-[var(--site-accent-foreground)] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+        - secondary_btn = "inline-flex items-center justify-center rounded-full border-2 border-slate-200 bg-white/80 px-8 py-4 text-base font-semibold text-[var(--site-charcoal)] backdrop-blur transition hover:border-slate-300 hover:bg-white"
+        %a{class: primary_btn, href: h[:primary_cta_href]}= h[:primary_cta_label]
+        %a{class: secondary_btn, href: h[:secondary_cta_href]}= h[:secondary_cta_label]
+    .relative.section-reveal-delay
+      - if h[:image_url].present?
+        - figure_class = "overflow-hidden rounded-3xl border border-white/60 bg-white shadow-2xl ring-1 ring-slate-200/60"
+        %figure{class: figure_class}
+          %img{class: "h-full w-full object-cover", src: h[:image_url], alt: h[:image_alt]}
+      - else
+        - placeholder_class = "flex aspect-[4/3] items-center justify-center overflow-hidden rounded-3xl border border-dashed border-slate-300/80 bg-white/60 p-8 text-center shadow-inner backdrop-blur-sm"
+        %div{class: placeholder_class}
+          - inner_box = "rounded-2xl border border-slate-200/80 bg-gradient-to-br from-white to-slate-50 p-10 text-slate-500 shadow-sm"
+          %div{class: inner_box}
+            %p.text-sm.font-semibold.uppercase.tracking-wider.text-slate-400 Hero image
+            %p.mt-2.text-base.text-slate-500 Add image URL in site_config.yml → hero.image_url

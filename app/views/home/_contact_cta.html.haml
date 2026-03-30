@@ -1,0 +1,32 @@
+- c = site[:contact]
+- section_class = "scroll-mt-24 bg-gradient-to-b from-[var(--site-muted)] to-white py-20 sm:py-24"
+%section#contact{class: section_class}
+  - wrap = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+  %div{class: wrap}
+    - grid_class = "grid gap-12 lg:grid-cols-2 lg:gap-16"
+    %div{class: grid_class}
+      .section-reveal
+        %h2{class: "text-3xl font-extrabold tracking-tight text-[var(--site-charcoal)] sm:text-4xl"}
+          = c[:section_title]
+        %p.mt-4.text-lg.text-slate-600
+          = c[:section_subtitle]
+        %p.mt-8.text-sm.text-slate-500
+          = c[:trust_note]
+        - cta_inline = "mt-8 inline-flex items-center justify-center rounded-full bg-[var(--site-accent)] px-8 py-4 text-base font-semibold text-[var(--site-accent-foreground)] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
+        %a{class: cta_inline, href: "#contact-form"}= site[:navbar][:cta_label]
+      .section-reveal-delay
+        - form_card = "rounded-3xl border border-slate-200/80 bg-white/90 p-8 shadow-xl backdrop-blur-sm"
+        %div{class: form_card, id: "contact-form"}
+          %h3.sr-only Contact form
+          = form_with url: contact_path, method: :post, local: true, html: { class: "space-y-5", data: { turbo: false } } do
+            %div
+              %label.block.text-sm.font-medium.text-slate-700{for: "contact_name"} Name
+              = text_field_tag :name, nil, id: "contact_name", required: true, autocomplete: "name", class: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none ring-0 transition focus:border-[var(--site-accent)] focus:ring-2 focus:ring-[var(--site-accent)]/25"
+            %div
+              %label.block.text-sm.font-medium.text-slate-700{for: "contact_email"} Email
+              = email_field_tag :email, nil, id: "contact_email", required: true, autocomplete: "email", class: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-[var(--site-accent)] focus:ring-2 focus:ring-[var(--site-accent)]/25"
+            %div
+              %label.block.text-sm.font-medium.text-slate-700{for: "contact_message"} Message
+              = text_area_tag :message, nil, id: "contact_message", required: true, rows: 5, class: "mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-[var(--site-accent)] focus:ring-2 focus:ring-[var(--site-accent)]/25"
+            %div
+              = submit_tag c[:form_submit_label], class: "w-full cursor-pointer rounded-full bg-[var(--site-accent)] px-6 py-3.5 text-sm font-semibold text-[var(--site-accent-foreground)] shadow-md transition hover:opacity-95"

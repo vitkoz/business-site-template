@@ -1,0 +1,170 @@
+# =============================================================================
+# SINGLE SOURCE OF TRUTH — Edit this file to re-skin the site for any business.
+# Restart the Rails server after changes (or touch tmp/restart.txt on production).
+# =============================================================================
+
+meta:
+  page_title: "[BUSINESS NAME] — Professional Services"
+  description: "Short meta description for SEO. Replace with your value proposition."
+
+branding:
+  business_name: "[BUSINESS NAME]"
+  tagline: "Your compelling one-line value proposition goes here."
+  logo_type: text
+  logo_alt: "[BUSINESS NAME] logo"
+  logo_image_url: ""
+
+colors:
+  accent: "#0d9488"
+  accent_foreground: "#ffffff"
+  surface_muted: "#f8fafc"
+  charcoal: "#0f172a"
+
+navbar:
+  cta_label: "Get started"
+  cta_href: "#contact"
+  links:
+    - { label: "Features", anchor: "#features" }
+    - { label: "Testimonials", anchor: "#testimonials" }
+    - { label: "Pricing", anchor: "#pricing" }
+    - { label: "FAQ", anchor: "#faq" }
+    - { label: "Contact", anchor: "#contact" }
+
+hero:
+  headline: "Build something your customers love."
+  subheadline: "We help teams ship polished products with clarity, speed, and care. Replace this copy with your own story."
+  primary_cta_label: "Start free trial"
+  primary_cta_href: "#contact"
+  secondary_cta_label: "View pricing"
+  secondary_cta_href: "#pricing"
+  image_url: ""
+  image_alt: "Hero image placeholder"
+  use_gradient_background: true
+
+features:
+  section_title: "What we offer"
+  section_subtitle: "Everything you need to move faster — swap these for your real services."
+  items:
+    - icon: sparkles
+      title: "Strategy & clarity"
+      description: "Workshops and roadmaps that align your team around outcomes customers care about."
+    - icon: shield
+      title: "Reliable delivery"
+      description: "Predictable milestones, transparent communication, and quality you can stand behind."
+    - icon: bolt
+      title: "Speed without chaos"
+      description: "Lean processes and automation so you ship improvements every week, not every quarter."
+    - icon: users
+      title: "Human-centered design"
+      description: "Interfaces and messaging tested with real people — approachable, accessible, on-brand."
+    - icon: chart
+      title: "Measurable impact"
+      description: "Dashboards and reviews so you see what works and where to invest next."
+    - icon: heart
+      title: "Partnership"
+      description: "We grow with you: flexible engagement models for startups and established teams."
+
+testimonials:
+  section_title: "Loved by teams like yours"
+  section_subtitle: "Placeholder quotes — replace names, roles, and copy."
+  items:
+    - quote: "They made our launch feel effortless. Communication was clear and the outcome exceeded expectations."
+      name: "Alex Morgan"
+      role: "Founder, [COMPANY PLACEHOLDER]"
+      avatar_url: ""
+      initials: "AM"
+    - quote: "Finally a partner who balances polish with pragmatism. Our conversion rate improved within weeks."
+      name: "Jordan Lee"
+      role: "Head of Product"
+      avatar_url: ""
+      initials: "JL"
+    - quote: "Professional, warm, and detail-oriented. I recommend them to every founder I know."
+      name: "Sam Rivera"
+      role: "Operations Director"
+      avatar_url: ""
+      initials: "SR"
+
+pricing:
+  section_title: "Simple, transparent pricing"
+  section_subtitle: "Pick the plan that fits. Highlighted tier is marked recommended below."
+  plans:
+    - name: "Basic"
+      price: "$29"
+      period: "/mo"
+      description: "Essentials for getting started."
+      recommended: false
+      cta_label: "Choose Basic"
+      cta_href: "#contact"
+      features:
+        - "Core feature one"
+        - "Email support"
+        - "Single project"
+    - name: "Pro"
+      price: "$79"
+      period: "/mo"
+      description: "Best for growing teams — most popular."
+      recommended: true
+      badge: "Recommended"
+      cta_label: "Choose Pro"
+      cta_href: "#contact"
+      features:
+        - "Everything in Basic"
+        - "Priority support"
+        - "Up to 5 projects"
+        - "Shared workspace"
+    - name: "Premium"
+      price: "Custom"
+      period: ""
+      description: "Tailored for scale and compliance."
+      recommended: false
+      cta_label: "Talk to us"
+      cta_href: "#contact"
+      features:
+        - "Dedicated success manager"
+        - "SLA & security review"
+        - "Custom integrations"
+        - "Volume pricing"
+
+faq:
+  section_title: "Questions & answers"
+  section_subtitle: "Everything you might want to know before you reach out."
+  items:
+    - question: "How quickly can we get started?"
+      answer: "Most engagements begin within one to two weeks after a short discovery call. Timelines depend on scope."
+    - question: "Do you work with small businesses?"
+      answer: "Yes. Packages scale from solo founders to larger teams — the template is designed to be easy to customize."
+    - question: "What is included in onboarding?"
+      answer: "We align on goals, stakeholders, and success metrics, then propose a phased plan with clear milestones."
+    - question: "Can we use our own branding?"
+      answer: "Absolutely. Replace colors, copy, and imagery via site_config.yml and optional assets in app/assets/images."
+    - question: "How do you handle support?"
+      answer: "Email and scheduled calls on Pro and above. Premium includes a dedicated contact for escalations."
+    - question: "Is there a contract minimum?"
+      answer: "Monthly plans can be cancelled with notice as shown in your agreement. Enterprise terms are flexible."
+    - question: "Where are you located?"
+      answer: "We work remotely with clients worldwide. Replace this with your real location or hours."
+    - question: "How do I replace this content?"
+      answer: "Edit site_config.yml at the project root, then restart the server. Each page section reads from that file."
+
+contact:
+  section_title: "Let’s build something great"
+  section_subtitle: "Tell us about your project. We respond within one business day."
+  form_submit_label: "Send message"
+  trust_note: "We respect your inbox — no spam, ever."
+
+footer:
+  copyright_holder: "[BUSINESS NAME]"
+  nav_links:
+    - { label: "Features", anchor: "#features" }
+    - { label: "Pricing", anchor: "#pricing" }
+    - { label: "Contact", anchor: "#contact" }
+  social:
+    - network: twitter
+      url: "https://twitter.com/"
+      label: "Twitter"
+    - network: linkedin
+      url: "https://linkedin.com/"
+      label: "LinkedIn"
+    - network: github
+      url: "https://github.com/"
+      label: "GitHub"

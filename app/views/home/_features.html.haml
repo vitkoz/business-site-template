@@ -1,0 +1,21 @@
+- f = site[:features]
+- section_class = "scroll-mt-24 border-b border-slate-200/60 bg-white py-20 sm:py-24"
+%section#features{class: section_class}
+  - wrap = "mx-auto max-w-6xl px-4 sm:px-6 lg:px-8"
+  %div{class: wrap}
+    .mx-auto.max-w-2xl.text-center.section-reveal
+      %h2{class: "text-3xl font-extrabold tracking-tight text-[var(--site-charcoal)] sm:text-4xl"}
+        = f[:section_title]
+      %p.mt-4.text-lg.text-slate-600
+        = f[:section_subtitle]
+    - grid_class = "mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+    %div{class: grid_class}
+      - f[:items].each_with_index do |item, i|
+        - card_class = "group section-card relative overflow-hidden rounded-2xl border border-slate-200/80 bg-[var(--site-muted)] p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-xl"
+        %div{class: card_class, style: "animation-delay: #{i * 60}ms"}
+          - icon_wrap = "mb-5 inline-flex rounded-xl bg-white p-3 text-[var(--site-accent)] shadow-sm ring-1 ring-slate-200/60"
+          %div{class: icon_wrap}
+            = feature_icon_svg(item[:icon])
+          %h3{class: "text-xl font-bold text-[var(--site-charcoal)]"}= item[:title]
+          %p.mt-3.leading-relaxed.text-slate-600
+            = item[:description]

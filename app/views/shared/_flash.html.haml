@@ -1,0 +1,8 @@
+- flash_class_notice = "fixed top-24 left-1/2 z-[60] -translate-x-1/2 rounded-xl border border-emerald-200/80 bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-900 shadow-lg"
+- flash_class_alert = "fixed top-24 left-1/2 z-[60] -translate-x-1/2 rounded-xl border border-amber-200/80 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-900 shadow-lg"
+- if notice.present?
+  %div{class: flash_class_notice, role: "status"}
+    = notice
+- if alert.present?
+  %div{class: flash_class_alert, role: "alert"}
+    = alert
